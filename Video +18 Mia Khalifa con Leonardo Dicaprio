@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cargando video...</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .pantalla {
+      display: none;
+    }
+
+    .activa {
+      display: block;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: red;
+      color: white;
+    }
+
+    .loader {
+      border: 8px solid #333;
+      border-top: 8px solid #fff;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: girar 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes girar {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .emoji {
+      font-size: 120px;
+      margin-bottom: 20px;
+    }
+
+    .texto {
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla inicio -->
+  <div id="inicio" class="pantalla activa">
+    <h1>⚠️ Contenido +18</h1>
+    <p>Presiona para iniciar el video</p>
+    <button onclick="iniciar()">▶ Iniciar video</button>
+  </div>
+
+  <!-- Pantalla carga -->
+  <div id="carga" class="pantalla">
+    <p>Cargando video...</p>
+    <div class="loader"></div>
+  </div>
+
+  <!-- Pantalla broma -->
+  <div id="broma" class="pantalla">
+    <div class="emoji">🖕🏻</div>
+    <div class="texto">No seas chismoso</div>
+  </div>
+
+  <script>
+    function iniciar() {
+      document.getElementById("inicio").classList.remove("activa");
+      document.getElementById("carga").classList.add("activa");
+
+      setTimeout(() => {
+        document.getElementById("carga").classList.remove("activa");
+        document.getElementById("broma").classList.add("activa");
+      }, 3000); // 3 segundos de carga falsa
+    }
+  </script>
+
+</body>
+</html>
